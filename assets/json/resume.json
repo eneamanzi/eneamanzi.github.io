@@ -215,6 +215,15 @@
       "summary": "**Enea Manzi, Marco Anisetti**\n\nAutomated REST API testing has traditionally focused on functional compliance, leaving security assurance comparatively underexplored; existing tools operate at the syntactic level and cannot reliably detect the semantic vulnerabilities behind several top-ranked OWASP API Security categories. This work proposes a contract-driven approach that derives all target knowledge from the OpenAPI specification and a configuration file, embedding evaluation criteria directly into deterministic test oracles and organizing checks into an eight-domain taxonomy scaling with available privileges. Tested on a realistic setup, the approach correctly classified expected outcomes, revealed a real discrepancy between declared and actual API behavior, and produced reproducible results, contributing a systematic approach to the oracle problem and a process ready for integration into automated pipelines."
     }
   ],
+  "presentations": [
+    {
+      "title": "Security Assurance for Modern Big Data APIs",
+      "event": "5th Italian Conference on Big Data and Data Science (ITADATA 2026)",
+      "location": "Bari, IT",
+      "date": "2026-11-10",
+      "details": "Oral presentation • 10–12 Nov 2026"
+    }
+  ],
   "languages": [
     {
       "language": "Italian",
