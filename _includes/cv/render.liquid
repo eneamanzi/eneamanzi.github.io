@@ -283,7 +283,7 @@
         {% if combined_experience.size > 0 %}
           <a class="anchor" id="experience"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">Experience</h3>
+            <h3 class="card-title font-weight-medium">Work Experience</h3>
             <div>
               {% assign entries = combined_experience %}
               {% include cv/experience.liquid %}
@@ -295,7 +295,7 @@
         {% if site.data.resume.research.size > 0 %}
           <a class="anchor" id="research"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">Research</h3>
+            <h3 class="card-title font-weight-medium">Research Activities</h3>
             <div>
               {% assign entries = site.data.resume.research %}
               {% include cv/research.liquid %}
@@ -323,6 +323,33 @@
             <div>
               {% assign entries = site.data.resume.publications %}
               {% include cv/publications.liquid %}
+            </div>
+          </div>
+        {% endif %}
+
+        <!-- Presentations (custom section, not part of the JSONResume standard) -->
+        {% if site.data.resume.presentations.size > 0 %}
+          <a class="anchor" id="presentations"></a>
+          <div class="card mt-3 p-3">
+            <h3 class="card-title font-weight-medium">Presentations</h3>
+            <div>
+              {% assign entries = site.data.resume.presentations %}
+              {% include cv/presentations.liquid %}
+            </div>
+          </div>
+        {% endif %}
+
+        <!--
+          Training (JSONResume "certificates", filled from data/68-training.json in the
+          Curriculum-Vitae repo; titled "Training" and placed here to match the PDF)
+        -->
+        {% if site.data.resume.certificates.size > 0 %}
+          <a class="anchor" id="training"></a>
+          <div class="card mt-3 p-3">
+            <h3 class="card-title font-weight-medium">Training</h3>
+            <div>
+              {% assign entries = site.data.resume.certificates %}
+              {% include cv/certificates.liquid %}
             </div>
           </div>
         {% endif %}
@@ -386,18 +413,6 @@
             <div>
               {% assign entries = site.data.resume.interests %}
               {% include cv/interests.liquid %}
-            </div>
-          </div>
-        {% endif %}
-
-        <!-- Certificates -->
-        {% if site.data.resume.certificates.size > 0 %}
-          <a class="anchor" id="certificates"></a>
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">Certificates</h3>
-            <div>
-              {% assign entries = site.data.resume.certificates %}
-              {% include cv/certificates.liquid %}
             </div>
           </div>
         {% endif %}
