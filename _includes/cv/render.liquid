@@ -275,6 +275,24 @@
           </div>
         {% endif %}
 
+        <!--
+          Research Interests (JSONResume "interests", filled from data/25-interests.json in the
+          Curriculum-Vitae repo; one entry whose keywords are the topics, shown as a bullet list)
+        -->
+        {% if site.data.resume.interests.size > 0 %}
+          <a class="anchor" id="research-interests"></a>
+          <div class="card mt-3 p-3">
+            <h3 class="card-title font-weight-medium">Research Interests</h3>
+            <ul class="items">
+              {% for topic in site.data.resume.interests[0].keywords %}
+                <li>
+                  <span class="item">{{ topic }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
         <!-- JSONResume Sections - Merge work and volunteer into Experience -->
         {% assign empty_array = '' | split: ',' %}
         {% assign work = site.data.resume.work | default: empty_array %}
@@ -302,6 +320,7 @@
             </div>
           </div>
         {% endif %}
+        {% include cv/extra.liquid after="research" %}
 
         <!-- Projects -->
         {% if site.data.resume.projects.size > 0 %}
@@ -338,6 +357,7 @@
             </div>
           </div>
         {% endif %}
+        {% include cv/extra.liquid after="presentations" %}
 
         <!--
           Training (JSONResume "certificates", filled from data/68-training.json in the
@@ -353,6 +373,7 @@
             </div>
           </div>
         {% endif %}
+        {% include cv/extra.liquid after="training" %}
 
         <!-- Languages -->
         {% if site.data.resume.languages.size > 0 %}
@@ -401,18 +422,6 @@
             <div>
               {% assign entries = site.data.resume.awards %}
               {% include cv/awards.liquid %}
-            </div>
-          </div>
-        {% endif %}
-
-        <!-- Interests -->
-        {% if site.data.resume.interests.size > 0 %}
-          <a class="anchor" id="interests"></a>
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">Interests</h3>
-            <div>
-              {% assign entries = site.data.resume.interests %}
-              {% include cv/interests.liquid %}
             </div>
           </div>
         {% endif %}
