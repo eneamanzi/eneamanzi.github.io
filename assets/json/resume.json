@@ -82,6 +82,19 @@
       "highlights": ["Final Grade: 93/100"]
     }
   ],
+  "interests": [
+    {
+      "name": "Research",
+      "keywords": [
+        "Trusted agentic generative AI",
+        "Intent-driven deployment, observability and troubleshooting",
+        "Telco edge–cloud continuum",
+        "Cloud-native security",
+        "REST API security assurance",
+        "Non-functional properties of distributed systems"
+      ]
+    }
+  ],
   "work": [
     {
       "name": "SESAR Lab, University of Milan",
@@ -144,6 +157,7 @@
       ]
     }
   ],
+  "extraSections": [],
   "projects": [
     {
       "name": "APIGuard Assurance",
@@ -307,6 +321,5 @@
       "issuer": "Huawei"
     }
   ],
-  "interests": [],
   "references": []
 }
