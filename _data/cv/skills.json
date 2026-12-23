@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Programming Languages",
+    "keywords": ["*C*", "*Java*", "*Python*", "*SQL*", "Web (*HTML*, *JavaScript/Node.js*)", "OOP Concepts", "low-level programming"]
+  },
+  {
+    "name": "Database",
+    "keywords": ["*MySQL*", "Database Design, Implementation and Administration"]
+  },
+  {
+    "name": "Architectures & Software",
+    "keywords": [
+      "*Docker*",
+      "*Kubernetes*",
+      "microservices architectures",
+      "REST API",
+      "Git",
+      "Kafka",
+      "Kong API Gateway",
+      "CI/CD",
+      "Observability",
+      "Edge-Cloud Continuum"
+    ]
+  },
+  {
+    "name": "Operating Systems",
+    "keywords": ["Fresh OS installation", "Linux Administration and Shell", "Windows"]
+  },
+  {
+    "name": "Networking & Security",
+    "keywords": ["Network Protocols", "ICT Network Security Risk", "Secure Coding Practices", "API Security", "Continuous Security Assurance"]
+  },
+  {
+    "name": "Tools",
+    "keywords": ["Visual Studio Code", "GitHub"]
+  },
+  {
+    "name": "Soft Skills",
+    "keywords": [
+      "**Thinking**: analytically, critically, proactively",
+      "**Problems**: address problems critically, solve problems/create solutions",
+      "**Communication**: cooperate with colleagues, work in teams, manage teamwork",
+      "**Others**: demonstrate curiosity, cope with stress, prioritise tasks"
+    ]
+  }
+]

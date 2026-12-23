@@ -1,0 +1,33 @@
+[
+  {
+    "name": "SESAR Lab, University of Milan",
+    "location": "Milan, IT",
+    "startDate": "12/2025",
+    "endDate": "07/2026",
+    "position": "Curricular Internship for Master's Thesis",
+    "summary": "Secure Service-oriented Architectures Research Lab (SESAR Lab)",
+    "highlights": [
+      "Designed and implemented **APIGuard Assurance**, an **API-agnostic**, **contract-driven** tool for automated REST API **security assurance** based on a taxonomy of eight domains and *specified oracles* to establish **trust** in automated verdicts, validated against a real-world target."
+    ]
+  },
+  {
+    "name": "SESAR Lab, University of Milan",
+    "location": "Milan, IT",
+    "startDate": "03/2024",
+    "endDate": "09/2024",
+    "position": "Curricular Internship for Bachelor’s Thesis",
+    "summary": "Secure Service-oriented Architectures Research Lab (SESAR Lab)",
+    "highlights": [
+      "Contributed to the design and implementation of an **Assurance Engine** for the verification of **non-functional properties (NFP)** in distributed systems, built in **Rust** and deployed on **Kubernetes**, developing a new connector to integrate **Elasticsearch** as an **observability** backend."
+    ]
+  },
+  {
+    "name": "DaTrik Solutions",
+    "location": "Casargo, IT",
+    "startDate": "01/2020",
+    "endDate": "02/2020",
+    "position": "WBL: web developer",
+    "summary": "High school work-based-learning",
+    "highlights": ["Developed a web application using HTML, JavaScript, and jQuery as part of a high school work-based learning program (PCTO)."]
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "name": "SESAR Lab, University of Milan",
+    "location": "Milan, IT",
+    "startDate": "12/2025",
+    "endDate": "07/2026",
+    "summary": "Secure Service-oriented Architectures Research Lab (SESAR Lab)",
+    "highlights": [
+      "Analyzed existing approaches to REST API testing, observing that most focus on **functional** and **syntactic** conformance, while **security violations** remain comparatively unaddressed.",
+      "Defined a taxonomy of **eight security domains** to structure systematic assessment coverage.",
+      "Proposed an **API-agnostic**, **contract-driven** methodology, based on *specified oracles*, that derives target knowledge exclusively from the **OpenAPI Specification (OAS)** and a deployment configuration file.",
+      "Addressed the *oracle problem* in automated security testing, central to establishing **trust** in an automated verdict, by deriving, for each security control, an evaluation criterion from the specific knowledge and expectations of the test being performed, traceable to **OWASP** categories and **CWE** codes.",
+      "Achieved **deterministic**, **reproducible** results, a prerequisite for assurance integrated into continuous development, through a **DAG**-based scheduling approach exposing **semantic exit codes** for **CI/CD** integration.",
+      "Validated the methodology against a real-world target, **Forgejo** exposed through the **Kong** API gateway, confirming correct detection of security violations and deterministic, reproducible results."
+    ]
+  },
+  {
+    "name": "SESAR Lab, University of Milan",
+    "location": "Milan, IT",
+    "startDate": "03/2024",
+    "endDate": "09/2024",
+    "summary": "Secure Service-oriented Architectures Research Lab (SESAR Lab)",
+    "highlights": [
+      "Investigated existing approaches to verifying and monitoring **non-functional properties (NFP)** in distributed **Edge-Cloud Continuum** systems.",
+      "Contributed to the development of an **Assurance Engine** for distributed systems, building a new connector to integrate **Elasticsearch** as an **observability** backend.",
+      "Formalized contracts to jointly evaluate multiple non-functional properties (**CIA triad**, reliability, scalability, performance), validated experimentally on a **Kubernetes** testbed with minimal computational overhead."
+    ]
+  }
+]

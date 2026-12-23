@@ -1,0 +1,27 @@
+{
+  "name": "Enea",
+  "surname": "Manzi",
+  "label": "Ph.D. Student",
+  "summary": "Ph.D. student in Intersectoral Innovation at the University of Milan, in collaboration with TIM, researching trusted agentic generative AI for intent-driven deployment, observability and troubleshooting in Telco edge–cloud continuum systems. M.Sc. in Cyber Security (110/110 cum laude), with prior research on REST API security assurance and on non-functional properties of distributed systems, and hands-on experience with Kubernetes, Docker and REST APIs.",
+  "email": "enea.manzi@gmail.com",
+  "url": "eneamanzi.github.io",
+  "location": {
+    "address": "Milan, Italy",
+    "city": "Milan",
+    "region": "MI",
+    "countryCode": "IT"
+  },
+  "profiles": [
+    {
+      "network": "LinkedIn",
+      "username": "eneamanzi",
+      "url": "https://linkedin.com/in/eneamanzi"
+    },
+    {
+      "network": "GitHub",
+      "username": "eneamanzi",
+      "url": "https://github.com/eneamanzi"
+    }
+  ],
+  "image": "data/img/cv_pic_resized"
+}

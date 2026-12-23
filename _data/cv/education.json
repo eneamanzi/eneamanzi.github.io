@@ -1,0 +1,49 @@
+[
+  {
+    "institution": "University of Milan",
+    "location": "Milan, IT",
+    "startDate": "11/2026",
+    "studyType": "Ph.D.",
+    "area": "Intersectoral Innovation",
+    "thesis": {
+      "title": "Trusted Agentic Generative AI for Intent-Driven Deployment, Observability and Troubleshooting in Telco Edge–Cloud Continuum Systems",
+      "supervisors": "Ernesto Damiani, Marco Anisetti (University of Milan); Massimo Banzi (TIM)"
+    }
+  },
+  {
+    "institution": "University of Milan",
+    "location": "Milan, IT",
+    "startDate": "09/2024",
+    "endDate": "07/2026",
+    "studyType": "Master's Degree",
+    "area": "Cyber Security",
+    "thesis": {
+      "title": "Design and Implementation of an API-Agnostic Tool for REST API Security Assurance",
+      "supervisors": "Marco Anisetti, Claudio Agostino Ardagna"
+    },
+    "score": "Final Grade: 110/110 cum laude"
+  },
+  {
+    "institution": "University of Milan",
+    "location": "Milan, IT",
+    "startDate": "09/2021",
+    "endDate": "10/2024",
+    "studyType": "Bachelor's Degree",
+    "area": "System and Network Security",
+    "thesis": {
+      "title": "Design and Implementation of a Framework for Evaluating Distributed Systems",
+      "supervisors": "Marco Anisetti, Filippo Berto"
+    },
+    "score": "Final Grade: 110/110 cum laude"
+  },
+  {
+    "id": "diploma",
+    "institution": "IIS Badoni",
+    "location": "Lecco, IT",
+    "startDate": "09/2016",
+    "endDate": "06/2021",
+    "studyType": "High School Diploma",
+    "area": "Computer Science",
+    "score": "Final Grade: 93/100"
+  }
+]
