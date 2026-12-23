@@ -33,14 +33,5 @@
   {
     "name": "Tools",
     "keywords": ["Visual Studio Code", "GitHub"]
-  },
-  {
-    "name": "Soft Skills",
-    "keywords": [
-      "**Thinking**: analytically, critically, proactively",
-      "**Problems**: address problems critically, solve problems/create solutions",
-      "**Communication**: cooperate with colleagues, work in teams, manage teamwork",
-      "**Others**: demonstrate curiosity, cope with stress, prioritise tasks"
-    ]
   }
 ]

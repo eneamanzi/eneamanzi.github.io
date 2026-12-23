@@ -21,6 +21,11 @@
       "network": "GitHub",
       "username": "eneamanzi",
       "url": "https://github.com/eneamanzi"
+    },
+    {
+      "network": "ORCID",
+      "username": "0009-0008-9490-1382",
+      "url": "https://orcid.org/0009-0008-9490-1382"
     }
   ],
   "image": "data/img/cv_pic_resized"

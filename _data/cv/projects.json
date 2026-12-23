@@ -7,13 +7,14 @@
     "course": "Master's Thesis Project (A.Y. 2025/2026)",
     "description": "Development of an API-agnostic, contract-driven tool for REST API security assurance, with a particular focus on semantic security violations that traditional functional and syntactic testing does not capture.",
     "highlights": [
-      "Built in **Python 3.12**, with a **dynamic test-discovery mechanism** allowing new security checks to be added without modifying the core engine.",
+      "Built in **Python** (3.11 to 3.14), with a **dynamic test-discovery mechanism** allowing new security checks to be added without modifying the core engine.",
       "Implemented *specified oracles* directly in each test's code: every check encodes its own evaluation criterion, derived from the domain knowledge of the control under test.",
       "Enforced **strict static typing** (mypy) and **runtime validation** (Pydantic), with full documentation coverage across the public API.",
       "Built **reproducible packages** with **Hatch**, verifying identical SHA-256 hashes across repeated builds.",
-      "Designed an **extensible** connector architecture to integrate external security scanners, decoupling test logic from tool-specific output parsing."
+      "Designed an **extensible** architecture, with connectors for external security tools (ffuf, testssl.sh, Schemathesis) and adapters for the **Kong** and **Apache APISIX** gateways, decoupling test logic from tool-specific output parsing and gateway-specific configuration.",
+      "Extended the tool after the thesis from 18 to **31 security tests**, and from one to **three test environments**: Forgejo behind Kong, OWASP crAPI behind Kong, and Forgejo behind Apache APISIX."
     ],
-    "keywords": ["Python", "Pydantic", "mypy", "OpenAPI", "Kong", "Docker", "Static Analysis", "Hatch/pyproject.toml"]
+    "keywords": ["Python", "Pydantic", "mypy", "OpenAPI", "Kong", "Apache APISIX", "Docker", "Static Analysis", "Hatch/pyproject.toml"]
   },
   {
     "id": "event-driven-iot-kafka-kong",
@@ -35,27 +36,13 @@
     "importance": 30,
     "name": "FTP Client and Server",
     "category": "Academic",
-    "course": "Computer Networks Course Project (A.Y. 2022-2023)",
+    "course": "Computer Networks Course Project (A.Y. 2022/2023)",
     "description": "Developed a multi-threaded **FTP-compliant** client-server application in **C** for file transfer, fully interoperable with **FileZilla**.",
     "highlights": [
       "Architecture: Multi-threaded server based on **Socket Programming** for concurrent session management.",
       "Data Modes: Native support for both Active (PORT) and Passive (PASV) data transfer modes.",
       "Protocol Management: Implemented essential *FTP commands* (e.g., USER, PASS, LIST, RETR, STOR, CWD...)",
       "**Key skills:** **C**, **socket programming**, **multithreading**, **network protocols**, **FTP**, **Git**."
-    ]
-  },
-  {
-    "id": "exhibition-web-app",
-    "importance": 40,
-    "name": "Exhibition Web App",
-    "category": "Academic",
-    "course": "Web and Mobile Programming Course Project (A.Y. 2021-2022)",
-    "description": "Built a dynamic web application serving as a digital portfolio for displaying multimedia content.",
-    "highlights": [
-      "Developed the backend with *Node.js/Express* and the frontend with *HTML5*, *CSS3*, *JavaScript/jQuery*.",
-      "Integrated *MongoDB* for document-oriented storage and *AJAX* for asynchronous client-server communication (GET, POST, DELETE).",
-      "Managed source code and collaboration using **Git** and **GitHub**.",
-      "**Key skills:** *Node.js*, *Express*, *MongoDB*, *AJAX*, *REST APIs*, *jQuery*, **Git**."
     ]
   }
 ]
