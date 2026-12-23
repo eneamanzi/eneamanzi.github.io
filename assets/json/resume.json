@@ -27,6 +27,74 @@
       }
     ]
   },
+  "sections": [
+    {
+      "id": "education",
+      "title": "Education",
+      "kind": "education",
+      "key": "education"
+    },
+    {
+      "id": "research-interests",
+      "title": "Research Interests",
+      "kind": "interests",
+      "key": "interests"
+    },
+    {
+      "id": "experience",
+      "title": "Work Experience",
+      "kind": "experience",
+      "key": "work"
+    },
+    {
+      "id": "research",
+      "title": "Research Activities",
+      "kind": "activities",
+      "key": "research"
+    },
+    {
+      "id": "projects",
+      "title": "Projects",
+      "kind": "projects",
+      "key": "projects"
+    },
+    {
+      "id": "publications",
+      "title": "Publications",
+      "kind": "publications",
+      "key": "publications"
+    },
+    {
+      "id": "presentations",
+      "title": "Presentations",
+      "kind": "presentations",
+      "key": "presentations"
+    },
+    {
+      "id": "training",
+      "title": "Training",
+      "kind": "certificates",
+      "key": "certificates"
+    },
+    {
+      "id": "languages",
+      "title": "Languages",
+      "kind": "languages",
+      "key": "languages"
+    },
+    {
+      "id": "skills",
+      "title": "Skills",
+      "kind": "skills",
+      "key": "skills"
+    },
+    {
+      "id": "soft-skills",
+      "title": "Soft Skills",
+      "kind": "skills",
+      "key": "softSkills"
+    }
+  ],
   "education": [
     {
       "institution": "University of Milan",
@@ -157,7 +225,6 @@
       ]
     }
   ],
-  "extraSections": [],
   "projects": [
     {
       "name": "APIGuard Assurance",
