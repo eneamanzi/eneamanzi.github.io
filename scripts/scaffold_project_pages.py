@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scaffolds new _projects/*.md pages from assets/json/resume.json's "projects"
-array (itself generated from the Curriculum-Vitae repo's data/50-projects.json,
-the single source of truth).
+array, the only content of that file (generated from the Curriculum-Vitae repo's
+data/50-projects.json, the single source of truth).
 
 Runs automatically in CI whenever resume.json changes (see
 .github/workflows/scaffold-projects.yml) - never run by hand.
@@ -71,9 +71,8 @@ def scaffold(proj):
     importance = proj["importance"]
     name = proj["name"]
     course = proj.get("course", "")
-    # resume.json's "summary" is "{course}\n\n{description}" (folded together for
-    # the CV page's rendering) - strip the course prefix back off here since we
-    # show it separately in the scaffolded page.
+    # resume.json's "summary" is "{course}\n\n{description}" - strip the
+    # course prefix here since we show it separately in the scaffolded page.
     summary = proj["summary"]
     if course and summary.startswith(course):
         description = summary[len(course):].lstrip("\n")

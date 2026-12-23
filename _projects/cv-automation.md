@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Data-Driven CV with LaTeX, Lua & GitHub Actions
-description: CV and cover letter generated from a single validated JSON source with LaTeX and Lua, published automatically, with ready-made variants such as an anonymous CV.
+description: CV and cover letter generated from a single validated JSON source with LaTeX and Lua, published automatically, in several layouts and with easy-to-make variants.
 subtitle: "LaTeX · Lua · Python · GitHub Actions"
 img:
 importance: 2
@@ -12,7 +12,7 @@ toc:
   sidebar: left
 ---
 
-A system that turns one set of JSON files into a Curriculum Vitae, an anonymous variant of it, a cover letter, and the content of this website's `/cv/` and `/publications/` pages. Built on **LaTeX** with the `moderncv` class, but rethought from the inside: content is fully separated from presentation, checked before anything is built, and published by a pipeline with no manual steps.
+A system that turns one set of JSON files into a Curriculum Vitae in three layouts, a cover letter, and the content of this website's `/publications/` page. Built on **LaTeX** with the `moderncv` class, but rethought from the inside: content is fully separated from presentation, checked before anything is built, and published by a pipeline with no manual steps.
 
 ## The Problem It Solves
 
@@ -34,11 +34,11 @@ Before anything is built, `scripts/validate_data.py` checks every file against r
 
 ### Hide Anything, Build Variants
 
-The data is always written in full; only what is printed changes. Any entry can carry `"hidden": true` (never printed) or `"hideIn": ["anonymous"]` (left out of that variant only), and the header details (photo, phone, email, address, website, profiles) can be hidden per variant the same way. A variant is a three-line `cv_<name>.tex` file that selects it: compiling `cv_anonymous.tex` gives a CV without photo and contact details, from exactly the same data.
+The data is always written in full; only what is printed changes. An entry with `"hidden": true` is never printed. Everything else is decided by each CV in its own short `cv_<name>.tex` file: its theme (`\cvtheme`), what it leaves out (`\cvhide`: sections, single entries or header details) and, where needed, the only entries it keeps (`\cvonly`). For example, one line is enough to get a CV without photo and contact details, from exactly the same data.
 
 ### The Python ↔ Website Bridge
 
-`scripts/build_website.py` reads the same validated data and produces the three files this website consumes: `resume.json` in [JSON Resume](https://jsonresume.org/) format for the `/cv/` page (extended with Research and Presentations sections), `socials.yml` for the contact links, and `papers.bib` for the `/publications/` page, where each paper also gets a note such as "Oral presentation at ...". The page shows the same sections, titles and order as the PDF.
+`scripts/build_website.py` reads the same validated data and produces the three files this website consumes: `resume.json` with the projects, from which new project pages are created, `socials.yml` for the contact links, and `papers.bib` for the `/publications/` page, where each paper also gets a note such as "Oral presentation at ...". The CV itself is published only as a PDF, so there is no second copy to keep aligned.
 
 ### CI/CD Pipeline
 
@@ -52,7 +52,7 @@ One **GitHub Actions** workflow runs on every push:
 On a pull request it only checks, it never publishes.
 
 ```
-data/*.json ──► validation (Pydantic) ──┬──► lua_data_loader.tex ──► LuaLaTeX ──► cv.pdf, cv_anonymous.pdf, cover_letter.pdf
+data/*.json ──► validation (Pydantic) ──┬──► lua_data_loader.tex ──► LuaLaTeX ──► cv_all_*.pdf, cover_letter.pdf
                                         │                                                  │
                                         └──► build_website.py ──► resume.json, papers.bib  │
                                                                           │                │
@@ -61,12 +61,13 @@ data/*.json ──► validation (Pydantic) ──┬──► lua_data_loader.t
 
 ## Generated Documents
 
-| Document                 | Description                                        |
-| ------------------------ | -------------------------------------------------- |
-| `cv.pdf`                 | Full Curriculum Vitae                              |
-| `cv_anonymous.pdf`       | Same CV without photo and contact details          |
-| `cover_letter.pdf`       | Cover letter, sharing the header data              |
-| `/cv/`, `/publications/` | This website's pages, generated from the same data |
+| Document              | Description                                       |
+| --------------------- | ------------------------------------------------- |
+| `cv_all_moderncv.pdf` | Full Curriculum Vitae                             |
+| `cv_all_academic.pdf` | Same content, sober academic layout               |
+| `cv_all_europass.pdf` | Same content, Europass layout                     |
+| `cover_letter.pdf`    | Cover letter, sharing the header data             |
+| `/publications/`      | This website's page, generated from the same data |
 
 ## Tech Stack
 
@@ -77,5 +78,3 @@ data/*.json ──► validation (Pydantic) ──┬──► lua_data_loader.t
 - **Validation:** Pydantic, JSON Schema, mypy
 - **Automation:** GitHub Actions, Docker (`texlive/texlive`)
 - **Build tool:** `latexmk`
-
-[View on GitHub](https://github.com/eneamanzi/Curriculum-Vitae)

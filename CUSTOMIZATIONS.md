@@ -14,20 +14,15 @@ Formato per ogni voce: cosa è stato disattivato, dove, perché, come tornare in
 
 ---
 
-## CV — solo formato JSON Resume (rendercv rimosso)
+## CV — solo PDF, niente pagina
 
-Decisione presa perché il CV in PDF è gestito da una repo separata (LaTeX/Lua/GitHub Actions), quindi la pipeline `rendercv` di questo sito (che genera un PDF alternativo da `_data/cv.yml` via Python/Typst) è ridondante — teniamo solo il formato JSON Resume per la vista HTML su `/cv/`.
-
-- **Cosa**: formato CV cambiato da `rendercv` a `jsonresume`.
-  - File: `_pages/cv.md` → `cv_format: rendercv` → `cv_format: jsonresume`
-  - La pagina `/cv/` ora legge solo da `assets/json/resume.json` (schema JSON Resume), non più da `_data/cv.yml`.
-- **Cosa**: rimossi per davvero (non solo disattivati) i file legati esclusivamente alla pipeline rendercv, ormai morta:
-  - `_data/cv.yml` — dati duplicati rispetto a `resume.json`, non più letti da nessuna pagina.
-  - `assets/rendercv/` (intera cartella: `design.yaml`, `locale.yaml`, `settings.yaml`, `rendercv_output/Albert_Einstein_CV.pdf` — quest'ultimo un placeholder del template mai sostituito).
-  - `.github/workflows/render-cv.yml` — il workflow GitHub Actions che rigenerava il PDF da `_data/cv.yml` a ogni push; era anche il workflow che falliva nella CI (schema più rigido di rendercv rispetto a quello che accetta il tema Liquid).
-  - Riga `rendercv[full]` in `requirements.txt` (dipendenza Python non più necessaria; `nbconvert` e `scholarly` restano, servono ad altro).
-  - Cancellati per davvero e non commentati perché non sono contenuti/esempi del template da preservare come riferimento, ma un'intera pipeline tecnica non più usata.
-- **Per riattivare in futuro**: rimetti `cv_format: rendercv` in `_pages/cv.md`, ricrea `_data/cv.yml` (schema rendercv, vedi `assets/json/resume.json` per i dati equivalenti da riportare), ripristina `assets/rendercv/*.yaml` e la riga `rendercv[full]` in `requirements.txt`, e riaggiungi un workflow tipo `render-cv.yml` (consultare la cronologia di questo file o la doc di al-folio v1 per il template originale).
+- **Cosa** (2026-12-23): la pagina HTML `/cv/` è stata tolta. Resta `_pages/cv.html`, una mini-pagina che porta subito a `assets/pdf/cv_all_moderncv.pdf`: serve alla voce "CV" del menu e ai vecchi link a `/cv/`.
+- **Perché**: la pagina ripeteva il PDF, generato dal repo `Curriculum-Vitae`. Le due copie potevano disallinearsi e mantenerle costava codice in due repo.
+- **Perché non il `redirect:` del tema**: aspetta 3 secondi su una pagina vuota. Il menu del tema, poi, può puntare solo a pagine del sito, non a file.
+- **Tolti insieme alla pagina**: gli override in `_includes/cv/`, `.al-folio-overrides.yml` (conteneva solo quelli), il plugin `jekyll-get-json` e i blocchi `jekyll_get_json`/`jsonresume` in `_config.yml`. Il gem resta nel `Gemfile`: durante la build stampa un innocuo "No config".
+- **`assets/json/resume.json`** contiene solo i progetti e lo legge solo `scripts/scaffold_project_pages.py`. Il repo è pubblico: niente dati personali lì dentro.
+- **Già tolta in precedenza**: la pipeline `rendercv` del tema (`_data/cv.yml`, `assets/rendercv/`, `render-cv.yml`), che generava un PDF alternativo.
+- **Per riattivare in futuro**: recupera quei file dalla cronologia git, qui e in `scripts/build_website.py` del repo `Curriculum-Vitae`.
 
 ---
 
@@ -91,14 +86,6 @@ Aggiornamento: `nav: false` da solo NON basta — la pagina restava comunque gen
   - Per riattivare: rimuovi la riga da `exclude:` in `_config.yml` e rimetti `nav: true` in `_pages/dropdown.md`.
 - **Motivo**: è solo la demo della funzionalità "dropdown/submenu" del tema, non contenuto reale. I due link che conteneva (`bookshelf` e `blog`) sono entrambi disattivati/inutilizzati oggi.
 - **Predisposta per il futuro**: il file `_pages/dropdown.md` resta com'era (struttura `dropdown: true` + `children:` intatta) apposta, così se un giorno serve un vero menu a tendina (es. un dropdown "CV" con dentro `/cv/` e `/career/`) basta riattivarla e aggiornare la lista `children:` con i link giusti — il link a `blog` andrebbe comunque tolto/sostituito perché quella pagina resta disattivata.
-
----
-
-## CV rendering — override locali del gem `al_folio_cv`
-
-- **Cosa**: `_includes/cv/render.liquid`, `skills.liquid`, `languages.liquid` sono copie locali che oscurano (via il meccanismo `includes_load_paths` di Jekyll) gli omonimi template dentro il gem `al_folio_cv`. Mostrano nella pagina /cv/ le stesse sezioni del PDF, con gli stessi titoli e nello stesso ordine; aggiungono le sezioni "Research Activities" e "Presentations", che non hanno un equivalente in JSON Resume (resi dai file locali `research.liquid` e `presentations.liquid`); mostrano anche le sezioni facoltative (Research Projects, Awards, Teaching, Supervision, Service, Outreach, Certifications, Memberships) con un solo modello generico, `extra.liquid`, che legge `extraSections` da `resume.json` (generato dal repo `Curriculum-Vitae`) e si inserisce dopo i riquadri "research", "presentations" e "training"; intitolano "Training" i `certificates` di JSON Resume; e correggono un paio di bug estetici del gem originale (parentesi/icone vuote quando un campo è vuoto). Dettagli completi nel README del repo `Curriculum-Vitae` (sezione "Website Integration"), non ripetuti qui.
-- **`.al-folio-overrides.yml`** (2026-07-22): file generato da `bundle exec al-folio upgrade overrides accept --all` — registra, per ognuno dei 3 file sopra, il gem proprietario/versione e i checksum SHA256 (upstream e locale) al momento dell'accettazione. Serve da sentinella per il futuro: se `al_folio_cv` viene aggiornato e cambia uno di questi file, il controllo automatico già presente in CI (`upgrade-check.yml`, esegue `bundle exec al-folio upgrade audit` a ogni push) passerà quel file da `acknowledged` a `stale` — segnale (non bloccante) che vale la pena controllare se serve risincronizzare l'override. Verificato che l'intero meccanismo (audit prima/dopo, build Jekyll completa) funziona correttamente.
-- Per ri-generare dopo aver modificato uno di questi 3 file: `bundle exec al-folio upgrade overrides accept --all` di nuovo.
 
 ---
 

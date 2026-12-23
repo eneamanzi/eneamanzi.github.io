@@ -6,12 +6,12 @@ Questo file è la documentazione **personale** del repo: cosa c'è di reale, cos
 
 ## Single Source of Truth: la maggior parte del contenuto non si modifica qui
 
-Il CV, i progetti e le pubblicazioni **non si editano in questo repo**. Vivono nel repo separato [`Curriculum-Vitae`](https://github.com/eneamanzi/Curriculum-Vitae), sotto `data/*.json`, e da lì una CI li genera e li pusha qui automaticamente:
+Il CV, i progetti e le pubblicazioni **non si editano in questo repo**. Vivono nel repo separato `Curriculum-Vitae` (privato), sotto `data/*.json`, e da lì una CI li genera e li pusha qui automaticamente:
 
 | File in questo repo                       | Generato da                                                                      | Editabile qui?                                                                                             |
 | ----------------------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `assets/pdf/cv.pdf`                       | `Curriculum-Vitae` → `build-and-publish.yml`                                     | ❌ mai                                                                                                     |
-| `assets/json/resume.json`                 | `Curriculum-Vitae` → `build_website.py`                                          | ❌ mai                                                                                                     |
+| `assets/pdf/cv_all_moderncv.pdf`          | `Curriculum-Vitae` → `build-and-publish.yml`                                     | ❌ mai                                                                                                     |
+| `assets/json/resume.json`                 | `Curriculum-Vitae` → `build_website.py` (solo i progetti)                        | ❌ mai                                                                                                     |
 | `_data/socials.yml`                       | `Curriculum-Vitae` → `build_website.py`                                          | ❌ mai                                                                                                     |
 | `_bibliography/papers.bib`                | `Curriculum-Vitae` → `build_website.py`                                          | ❌ mai                                                                                                     |
 | `_projects/<id>.md` (scaffold iniziale)   | `Curriculum-Vitae` → `scaffold_project_pages.py` (eseguito dalla CI del repo CV) | ✅ solo per espandere il contenuto _dopo_ la creazione, non i campi `cv_id`/`importance`/`category`        |
@@ -23,28 +23,23 @@ Per aggiungere/modificare un lavoro, un progetto, una pubblicazione, una lingua,
 
 ## Cosa è reale e cosa è demo del tema
 
-Pagine attive: `/cv/`, `/projects/`, `/publications/`, `/career/`, home (`/`).
+Pagine attive: `/projects/`, `/publications/`, `/career/`, home (`/`).
+Il CV è solo il PDF: la voce "CV" del menu passa da `/cv/` (`_pages/cv.html`), che porta subito a `assets/pdf/cv_all_moderncv.pdf`. È il CV pubblico, senza numero di telefono.
 Pagine disattivate (404 reale, tolte dalla navbar): blog, people, repositories, dropdown/submenus, books, teaching — tutte contenuto demo del tema, mai usate. Il perché di ognuna, con le istruzioni esatte per riattivarla in futuro, è in [`CUSTOMIZATIONS.md`](CUSTOMIZATIONS.md) — non ripetuto qui.
 
 ## Override locali del tema
 
-`_includes/cv/render.liquid`, `skills.liquid`, `languages.liquid` sono copie locali che sovrascrivono i template dello stesso nome dentro il gem `al_folio_cv` (aggiungono la sezione "Research" e correggono un paio di bug estetici — dettagli nel README di `Curriculum-Vitae`, sezione "Website Integration").
-
-Il file `.al-folio-overrides.yml` registra, per ognuno di questi 3 file, la versione del gem e i checksum al momento in cui l'override è stato "accettato" consapevolmente. Serve da sentinella: il workflow `upgrade-check.yml` (già attivo, gira a ogni push) segnala automaticamente se il gem cambia quel file upstream dopo l'accettazione — un warning non bloccante, visibile nei log/report di quella run.
-
-**Se modifichi uno di questi 3 file**, rigenera il manifest con:
+Al momento nessuno. Se un giorno copi qui un file di un gem (`_includes/`, `_layouts/`, `_sass/`) per modificarlo, registralo con:
 
 ```bash
 bundle exec al-folio upgrade overrides accept --all
 ```
 
-e poi passa il risultato per Prettier (`npx prettier --write .al-folio-overrides.yml`) prima di committare — il gem non produce output già conforme allo stile di questo repo.
+e passa il risultato per Prettier (`npx prettier --write .al-folio-overrides.yml`) prima di committare. Quel file fa da sentinella: il workflow `upgrade-check.yml` segnala, senza bloccare, se il gem cambia il file originale. Senza override il file non serve e il workflow passa lo stesso.
 
 ## Aggiornare il tema (non è un `git pull`)
 
 Questo sito **non ha nessun legame git con `alshedivat/al-folio`** (creato con "Use this template", non un fork) — non esiste un "pull dall'upstream" da fare. In v1.x il rendering vero non vive in questo repo ma in gem Ruby pubblicati separatamente (`al_folio_core`, `al_folio_cv`, `al_folio_distill`, ecc. — elenco completo in `Gemfile`). Aggiornare il tema significa alzare il numero di versione di un gem ed eseguire `bundle update`/`bundle install` — esattamente come un pacchetto npm o pip, non un merge di file. I tuoi contenuti/config/dati non vengono mai toccati da questo processo.
-
-L'unica eccezione sono i 3 file overriddati sopra: quelli, un aggiornamento del gem non li tocca mai in automatico (la tua copia locale vince sempre) — da qui il bisogno del tripwire `.al-folio-overrides.yml`.
 
 Per il dettaglio su gem/ownership/confini, vedi [`docs/BOUNDARIES.md`](docs/BOUNDARIES.md) (documentazione del tema, generica ma accurata).
 
@@ -91,6 +86,6 @@ I push da `Curriculum-Vitae` arrivano qui già come commit pronti (non c'è un w
 ## Per approfondire
 
 - [`CUSTOMIZATIONS.md`](CUSTOMIZATIONS.md) — log dettagliato di ogni funzionalità del tema disattivata/riattivata, con motivo e istruzioni di rollback.
-- README del repo [`Curriculum-Vitae`](https://github.com/eneamanzi/Curriculum-Vitae) — dove e come modificare i dati veri (CV, progetti, pubblicazioni).
+- README del repo `Curriculum-Vitae` (privato) — dove e come modificare i dati veri (CV, progetti, pubblicazioni).
 - [`docs/README.md`](docs/README.md), [`docs/QUICKSTART.md`](docs/QUICKSTART.md), [`docs/INSTALL.md`](docs/INSTALL.md), [`docs/CUSTOMIZE.md`](docs/CUSTOMIZE.md), [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md), [`docs/FAQ.md`](docs/FAQ.md) — documentazione generica del tema al-folio, utile per capacità non specifiche di questo sito.
 - [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md) / [`.github/copilot-instructions.md`](.github/copilot-instructions.md) — regole per assistenti AI che lavorano su questo repo (es. quando serve l'audit degli override) — utile leggerli prima di far lavorare un agente qui.
