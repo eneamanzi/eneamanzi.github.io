@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "name": "University of Milan",
+    "location": "Milan, IT",
+    "startDate": "12/2026",
+    "endDate": "05/2027",
+    "position": "Tutor",
+    "summary": "Networks and Cloud, B.Sc. in Cybersecurity and Artificial Intelligence (L-31)",
+    "highlights": ["50 hours of tutoring, coordinated by Claudio Agostino Ardagna and Ernesto Damiani."]
+  },
+  {
+    "name": "University of Milan",
+    "location": "Milan, IT",
+    "startDate": "11/2026",
+    "endDate": "03/2027",
+    "position": "Tutor",
+    "summary": "Programming and Algorithms I, B.Sc. in Cybersecurity and Artificial Intelligence (L-31)",
+    "highlights": ["50 hours of tutoring, coordinated by Marco Anisetti."]
+  }
+]
