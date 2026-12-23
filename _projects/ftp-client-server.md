@@ -29,7 +29,7 @@ handlers.c    →  FTP command logic
 myLib.c       →  utilities: I/O, parsing, socket wrappers
 ```
 
-**Concurrency** - the server uses a **multi-process architecture** (`fork`) to handle multiple clients simultaneously: each accepted connection spawns a dedicated child process, keeping sessions fully isolated.
+**Concurrency** - the server uses a **multi-threaded architecture** (`pthread`) to handle multiple clients simultaneously: each accepted connection is served by its own thread, and a separate thread writes the received commands to a log file.
 
 **Dual TCP channels** - following the FTP protocol, the implementation manages two separate TCP connections per session: the control channel (commands and responses) and the data channel (file content and directory listings).
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Keeps _projects/*.md in step with _data/cv/projects.json (a copy of
-data/50-projects.json from the Curriculum-Vitae repo, already validated there).
+data/78-projects.json from the Curriculum-Vitae repo, already validated there).
 
 - New project: creates its page.
 - Existing page, matched by `cv_id`: refreshes title, description, importance

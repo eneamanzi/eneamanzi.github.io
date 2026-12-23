@@ -1,4 +1,5 @@
 ---
+published: false
 layout: page
 title: "Exhibition Web App"
 description: "Built a dynamic web application serving as a digital portfolio for displaying multimedia content."
