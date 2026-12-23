@@ -8,16 +8,17 @@ Questo file è la documentazione **personale** del repo: cosa c'è di reale, cos
 
 Il CV, i progetti e le pubblicazioni **non si editano in questo repo**. Vivono nel repo separato `Curriculum-Vitae` (privato), sotto `data/*.json`, e da lì una CI li genera e li pusha qui automaticamente:
 
-| File in questo repo                       | Generato da                                                                      | Editabile qui?                                                                                             |
-| ----------------------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `assets/pdf/cv_all_moderncv.pdf`          | `Curriculum-Vitae` → `build-and-publish.yml`                                     | ❌ mai                                                                                                     |
-| `assets/json/resume.json`                 | `Curriculum-Vitae` → `build_website.py` (solo i progetti)                        | ❌ mai                                                                                                     |
-| `_data/socials.yml`                       | `Curriculum-Vitae` → `build_website.py`                                          | ❌ mai                                                                                                     |
-| `_bibliography/papers.bib`                | `Curriculum-Vitae` → `build_website.py`                                          | ❌ mai                                                                                                     |
-| `_projects/<id>.md` (scaffold iniziale)   | `Curriculum-Vitae` → `scaffold_project_pages.py` (eseguito dalla CI del repo CV) | ✅ solo per espandere il contenuto _dopo_ la creazione, non i campi `cv_id`/`importance`/`category`        |
-| `_data/coauthors.yml`, `_data/venues.yml` | —                                                                                | ✅ sempre, a mano — sono preferenze di rendering (link/colori), non fatti del CV                           |
-| `_pages/about.md`                         | —                                                                                | ✅ sempre, a mano — deliberatamente non generato, anche se condivide fatti col CV (vedi commento nel file) |
-| `_config.yml`, immagini, resto del sito   | —                                                                                | ✅ sempre, a mano                                                                                          |
+| File in questo repo                       | Generato da                                                | Editabile qui?                                                                                |
+| ----------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `assets/pdf/cv_all_moderncv.pdf`          | `Curriculum-Vitae` → `build-and-publish.yml`               | ❌ mai                                                                                        |
+| `_data/socials.yml`                       | `Curriculum-Vitae` → `build_website.py`                    | ❌ mai                                                                                        |
+| `_bibliography/papers.bib`                | `Curriculum-Vitae` → `build_website.py`                    | ❌ mai                                                                                        |
+| `_projects/<id>.md`                       | `scaffold_project_pages.py`, eseguito dalla CI del repo CV | ✅ il testo sotto il riassunto; titolo, descrizione, `importance` e `category` seguono i dati |
+| `_data/coauthors.yml`, `_data/venues.yml` | —                                                          | ✅ sempre, a mano — sono preferenze di rendering (link/colori), non fatti del CV              |
+| `_data/cv/*.json`                         | `Curriculum-Vitae` → `build_website.py` (copie di `data/`) | ❌ mai; nelle pagine si usano con `{{ site.data.cv.personal.summary }}`                       |
+| `assets/img/cv_pic_resized.png`           | `Curriculum-Vitae` → `data/img/`                           | ❌ mai                                                                                        |
+| `_pages/about.md`                         | testo da `_data/cv/personal.json`                          | ✅ solo impaginazione; il testo si cambia in `data/10-personal.json`                          |
+| `_config.yml`, immagini, resto del sito   | —                                                          | ✅ sempre, a mano                                                                             |
 
 Per aggiungere/modificare un lavoro, un progetto, una pubblicazione, una lingua, una competenza: si fa **nel repo `Curriculum-Vitae`**, non qui. Vedi il suo README per la lista completa di "dove cambiare cosa".
 
@@ -70,7 +71,6 @@ Il repo ha diversi workflow ereditati dal tema (CodeQL, Axe, docker image checks
 - **`deploy.yml`** ("Deploy site") — build Jekyll completa e pubblicazione su `gh-pages` a ogni push su `main`.
 - **`prettier.yml`** ("Prettier code formatter") — controlla la formattazione di _tutto_ il repo (tranne quanto in `.prettierignore`) a ogni push/PR. Non corregge da solo: se fallisce, genera un diff scaricabile ma serve un tuo commit con la correzione (`npx prettier --write .`).
 - **`upgrade-check.yml`** ("Upgrade contract checks") — l'audit del tema descritto sopra; i suoi avvisi sono sempre non bloccanti.
-- **`scaffold-projects.yml`** ("Scaffold Project Pages from CV") — reagisce a un push su `resume.json`; nella pratica trova quasi sempre già tutto fatto (la CI del repo CV esegue lo stesso script prima di pushare), resta come rete di sicurezza.
 - **`broken-links-site.yml`** ("Check for broken links on site") — controllo reale dei link nel sito buildato, gira dopo ogni deploy riuscito.
 - **`update-citations.yml`** ("Update Google Scholar Citations") — aggiorna `_data/citations.yml` da Google Scholar, 3 volte a settimana.
 

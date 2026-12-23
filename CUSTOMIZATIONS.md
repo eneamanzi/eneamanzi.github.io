@@ -20,7 +20,7 @@ Formato per ogni voce: cosa è stato disattivato, dove, perché, come tornare in
 - **Perché**: la pagina ripeteva il PDF, generato dal repo `Curriculum-Vitae`. Le due copie potevano disallinearsi e mantenerle costava codice in due repo.
 - **Perché non il `redirect:` del tema**: aspetta 3 secondi su una pagina vuota. Il menu del tema, poi, può puntare solo a pagine del sito, non a file.
 - **Tolti insieme alla pagina**: gli override in `_includes/cv/`, `.al-folio-overrides.yml` (conteneva solo quelli), il plugin `jekyll-get-json` e i blocchi `jekyll_get_json`/`jsonresume` in `_config.yml`. Il gem resta nel `Gemfile`: durante la build stampa un innocuo "No config".
-- **`assets/json/resume.json`** contiene solo i progetti e lo legge solo `scripts/scaffold_project_pages.py`. Il repo è pubblico: niente dati personali lì dentro.
+- **`assets/json/resume.json`** e il workflow `scaffold-projects.yml` sono stati tolti: le pagine leggono i dati da `_data/cv/`, copiati dalla CI del repo `Curriculum-Vitae` senza telefono e WhatsApp.
 - **Già tolta in precedenza**: la pipeline `rendercv` del tema (`_data/cv.yml`, `assets/rendercv/`, `render-cv.yml`), che generava un PDF alternativo.
 - **Per riattivare in futuro**: recupera quei file dalla cronologia git, qui e in `scripts/build_website.py` del repo `Curriculum-Vitae`.
 
@@ -98,7 +98,7 @@ Aggiornamento: `nav: false` da solo NON basta — la pagina restava comunque gen
   - Per disattivarla di nuovo (es. se si torna a zero pubblicazioni vere): rimetti `nav: false` **e** riaggiungi `- _pages/publications.md` a `exclude:` in `_config.yml` — vedi il punto 7 qui sotto sul perché l'esclusione dalla build è necessaria con bibliografia vuota, non basta il solo `nav: false`.
 
 - **Cosa**: `_bibliography/papers.bib`, `_data/coauthors.yml`, `_data/venues.yml` — **non editarli qui a mano**.
-  - `papers.bib` è generato dalla CI del repo `Curriculum-Vitae` (`scripts/build_website.py`) a partire da `data/60-publications.json`, e pushato con lo stesso meccanismo di `resume.json`/`socials.yml` (vedi il README di quel repo). Il campo `bibtex` di ogni pubblicazione lì è il testo di citazione così com'è (scritto a mano finché il paper è "submitted", poi copiato dal publisher una volta indicizzato) — questo script non fa parsing/ricostruzione di BibTeX da campi separati.
+  - `papers.bib` è generato dalla CI del repo `Curriculum-Vitae` (`scripts/build_website.py`) a partire da `data/60-publications.json`, e pushato con lo stesso meccanismo di `socials.yml` (vedi il README di quel repo). Il campo `bibtex` di ogni pubblicazione lì è il testo di citazione così com'è (scritto a mano finché il paper è "submitted", poi copiato dal publisher una volta indicizzato) — questo script non fa parsing/ricostruzione di BibTeX da campi separati.
   - `_data/coauthors.yml`/`_data/venues.yml` restano invece manutenuti **a mano qui nel sito** (non sono fatti del CV ma preferenze di rendering — a quale URL linkare un coautore, che colore per una venue) — ognuno ha in testa un solo esempio commentato con tutti i parametri possibili, invece delle vecchie voci demo Einstein.
   - Per aggiungere una pubblicazione vera: si fa nel repo CV (`data/60-publications.json`), non qui.
   - **Bug incontrato e risolto durante il test in locale (2 round)**:
@@ -188,6 +188,7 @@ Caso simile a Publications (nessun contenuto oggi, ma potenzialmente utile in fu
 - **Cosa**: pagina `/teaching/` (corsi insegnati, con calendario Google embeddato e lista corsi da `courses.liquid`) esclusa completamente dalla build (404 reale) e tolta dalla navbar.
   - File: `_pages/teaching.md` → `nav: true` → `nav: false`
   - File: `_config.yml`, sezione `exclude:` → aggiunta la riga `- _pages/teaching.md`
-  - Per riattivare: rimuovi la riga da `exclude:` in `_config.yml` e rimetti `nav: true` in `_pages/teaching.md`.
+  - Escluso anche `_teachings/`: i due corsi di esempio del tema restavano online a indirizzi propri e nella ricerca interna.
+  - Per riattivare: rimuovi le due righe da `exclude:` in `_config.yml`, cancella i corsi di esempio e rimetti `nav: true` in `_pages/teaching.md`.
 - **Motivo**: nessun corso insegnato ad oggi; la pagina userebbe comunque un `calendar_id='test@gmail.com'` placeholder del template, da sostituire con un calendario reale quando servirà.
 - **Non toccato**: il resto del front matter (`calendar: true`, l'include `{% include calendar.liquid calendar_id='test@gmail.com' timezone='Asia/Shanghai' %}`, `{% include courses.liquid %}`) resta invariato, pronto da aggiornare con i dati reali (calendar_id, timezone, ed eventuali file in una futura collection `_teachings/`, che al momento non esiste nel repo) quando la funzionalità servirà davvero.

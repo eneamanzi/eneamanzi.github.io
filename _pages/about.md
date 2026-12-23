@@ -2,8 +2,6 @@
 layout: about
 title: About Me
 permalink: /
-subtitle: Cyber Security Researcher & Software Developer
-description: "Personal portfolio of Enea Manzi, Cyber Security Researcher and M.Sc. graduate (University of Milan). Projects in Kubernetes, C, network security, and more."
 
 profile:
   align: right
@@ -26,17 +24,8 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-<!-- Not auto-generated - free-form bio prose, deliberately kept separate from
-     the CV's single source of truth (Curriculum-Vitae/data/*.json) since it's
-     written for a different audience/voice. It DOES restate some of the same
-     facts (thesis title, publication status, research summary), so review it
-     by hand whenever those change in data/40-research.json, data/60-publications.json,
-     or data/20-education.json - it won't update on its own. -->
+<!-- Text from data/10-personal.json in the Curriculum-Vitae repo: edit it there. -->
 
-Hi! I'm **Enea Manzi**, a Cyber Security graduate working on **security assurance for distributed and service-oriented systems** at **SESAR Lab** (Secure Service-oriented Architectures Research Lab), University of Milan.
+**{{ site.data.cv.personal.label }}**
 
-My research addresses the **oracle problem** in automated security testing: how to establish trust in an automated verdict when checking a system for security violations. My Master's thesis, _APIGuard Assurance_, proposes a **contract-driven, API-agnostic methodology** that derives all target knowledge from the OpenAPI Specification, organizing security checks into a taxonomy of eight domains traceable to OWASP and CWE. This work is the basis of a paper submitted to **ITADATA 2026**. Earlier, during my Bachelor's thesis, I contributed to an **Assurance Engine** for verifying non-functional properties (CIA triad, reliability, scalability) in Edge-Cloud Continuum systems, deployed on Kubernetes.
-
-I hold a **Master's Degree in Cyber Security** and a **Bachelor's Degree in System and Network Security**, both from the University of Milan, both **110/110 cum laude**. I am currently applying for a **PhD position at SESAR Lab** to continue this line of research.
-
-I work primarily with **Python**, **Rust**, **Kubernetes**, and **Kafka**, and I speak Italian (native) and English (B2).
+{{ site.data.cv.personal.summary }}

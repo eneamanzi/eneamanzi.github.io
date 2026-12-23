@@ -1,7 +1,7 @@
 ---
 layout: page
-title: Exhibition Web App
-description: Built a dynamic web application serving as a digital portfolio for displaying multimedia content.
+title: "Exhibition Web App"
+description: "Built a dynamic web application serving as a digital portfolio for displaying multimedia content."
 img:
 importance: 40
 category: Academic
@@ -11,17 +11,9 @@ toc:
   sidebar: left
 ---
 
-<!-- Scaffolded from the CV's data (single source of truth) - expand with the
-     full write-up below the Summary section. -->
+## Summary
 
-## Summary (from CV)
-
-_Web and Mobile Programming Course Project (A.Y. 2021-2022)_
-
-- Developed the backend with _Node.js/Express_ and the frontend with _HTML5_, _CSS3_, _JavaScript/jQuery_.
-- Integrated _MongoDB_ for document-oriented storage and _AJAX_ for asynchronous client-server communication (GET, POST, DELETE).
-- Managed source code and collaboration using **Git** and **GitHub**.
-- **Key skills:** _Node.js_, _Express_, _MongoDB_, _AJAX_, _REST APIs_, _jQuery_, **Git**.
+{% include cv_project.liquid %}
 
 ## Two Roles, Two Experiences
 

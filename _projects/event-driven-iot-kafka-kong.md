@@ -1,7 +1,7 @@
 ---
 layout: page
-title: Event-Driven IoT Architecture (Kafka + Kong)
-description: Development of a cloud-native microservices infrastructure on Kubernetes for IoT ingestion and monitoring, with a particular focus on non-functional properties such as scalability, fault tolerance, and edge-to-core security.
+title: "Event-Driven IoT Architecture (Kafka + Kong)"
+description: "Development of a cloud-native microservices infrastructure on Kubernetes for IoT ingestion and monitoring, with a particular focus on non-functional properties such as scalability, fault tolerance, and edge-to-core security."
 img:
 importance: 20
 category: Academic
@@ -11,17 +11,9 @@ toc:
   sidebar: left
 ---
 
-<!-- Scaffolded from the CV's data (single source of truth) - expand with the
-     full write-up below the Summary section. -->
+## Summary
 
-## Summary (from CV)
-
-_Cloud Computing Technologies Course Project (A.Y. 2025/2026)_
-
-- Microservices architecture based on **Apache Kafka** in KRaft mode (ZooKeeper-less) for asynchronous decoupling and reliable message handling (_Zero Data Loss_).
-- Integration of **Kong API Gateway** to implement the _Gateway Offloading_ pattern, centralizing Authentication (API Key), Rate Limiting, and Load Balancing at the edge.
-- Storage layer optimized on **MongoDB** using **Time Series Collections** and hybrid compression (LZ4/Zstd) to maximize storage efficiency and analytical performance.
-- Full **Kubernetes** orchestration managed via **Helm**, featuring automatic scalability (HPA) and advanced security (Secrets, TLS/SASL) to meet non-functional requirements.
+{% include cv_project.liquid %}
 
 ## Architecture Overview
 

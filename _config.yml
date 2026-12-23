@@ -8,8 +8,7 @@ last_name: Manzi
 contact_note: >
   Email is the best way to reach me.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Enea Manzi - Cyber Security M.Sc. Student at the University of Milan. 
-  Portfolio featuring projects in Cloud Security, Kubernetes, Docker, and Network Security.
+  Personal portfolio of Enea Manzi, Ph.D. student in Intersectoral Innovation at the University of Milan, within SESAR Lab, with a Master's Degree in Cyber Security.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
@@ -246,6 +245,7 @@ exclude:
   - _pages/profiles.md
   - _pages/dropdown.md
   - _pages/teaching.md
+  - _teachings/ # example courses of the theme
   - _pages/books.md
   - purgecss.config.js
   - README.md

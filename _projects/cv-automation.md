@@ -38,7 +38,7 @@ The data is always written in full; only what is printed changes. An entry with 
 
 ### The Python ↔ Website Bridge
 
-`scripts/build_website.py` reads the same validated data and produces the three files this website consumes: `resume.json` with the projects, from which new project pages are created, `socials.yml` for the contact links, and `papers.bib` for the `/publications/` page, where each paper also gets a note such as "Oral presentation at ...". The CV itself is published only as a PDF, so there is no second copy to keep aligned.
+`scripts/build_website.py` reads the same validated data and produces what this website consumes: a copy of the data itself, without the phone number, that the home and the project pages read by name (`site.data.cv.personal.summary`), `socials.yml` for the contact links, and `papers.bib` for the `/publications/` page, where each paper also gets a note such as "Oral presentation at ...". The CV itself is published only as a PDF, so there is no second copy to keep aligned.
 
 ### CI/CD Pipeline
 
@@ -47,14 +47,14 @@ One **GitHub Actions** workflow runs on every push:
 1. validates the data, and stops here if it is invalid;
 2. compiles every `cv*.tex` and the cover letter in a pinned `texlive/texlive` Docker image, so the CI uses the same TeX Live as the local machine;
 3. generates the website files;
-4. publishes all the PDFs to the `pdf-release` branch and pushes the CV, `resume.json`, `socials.yml` and `papers.bib` to this website's repository in a single commit.
+4. publishes all the PDFs to the `pdf-release` branch and pushes the CV, the data, `socials.yml` and `papers.bib` to this website's repository in a single commit.
 
 On a pull request it only checks, it never publishes.
 
 ```
 data/*.json ──► validation (Pydantic) ──┬──► lua_data_loader.tex ──► LuaLaTeX ──► cv_all_*.pdf, cover_letter.pdf
                                         │                                                  │
-                                        └──► build_website.py ──► resume.json, papers.bib  │
+                                        └──► build_website.py ──► cv/*.json, papers.bib    │
                                                                           │                │
                                                        GitHub Actions: pdf-release branch + eneamanzi.github.io
 ```

@@ -1,0 +1,8 @@
+{% comment %} Summary of a project, from _data/cv/projects.json. The page needs its cv_id. {% endcomment %}
+{% assign project = site.data.cv.projects | where: 'id', page.cv_id | first %}
+
+_{{ project.course }}_
+
+{% for highlight in project.highlights %}
+  - {{ highlight }}
+{%- endfor %}

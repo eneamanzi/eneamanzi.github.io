@@ -1,7 +1,7 @@
 ---
 layout: page
-title: FTP Client and Server
-description: Developed a multi-threaded FTP-compliant client-server application in C for file transfer, fully interoperable with FileZilla.
+title: "FTP Client and Server"
+description: "Developed a multi-threaded FTP-compliant client-server application in C for file transfer, fully interoperable with FileZilla."
 img:
 importance: 30
 category: Academic
@@ -11,17 +11,9 @@ toc:
   sidebar: left
 ---
 
-<!-- Scaffolded from the CV's data (single source of truth) - expand with the
-     full write-up below the Summary section. -->
+## Summary
 
-## Summary (from CV)
-
-_Computer Networks Course Project (A.Y. 2022-2023)_
-
-- Architecture: Multi-threaded server based on **Socket Programming** for concurrent session management.
-- Data Modes: Native support for both Active (PORT) and Passive (PASV) data transfer modes.
-- Protocol Management: Implemented essential _FTP commands_ (e.g., USER, PASS, LIST, RETR, STOR, CWD...)
-- **Key skills:** **C**, **socket programming**, **multithreading**, **network protocols**, **FTP**, **Git**.
+{% include cv_project.liquid %}
 
 ## Server
 
