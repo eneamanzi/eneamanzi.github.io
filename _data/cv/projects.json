@@ -37,7 +37,7 @@
     "name": "FTP Client and Server",
     "category": "Academic",
     "course": "Computer Networks Course Project (A.Y. 2022/2023)",
-    "description": "Developed a multi-threaded **FTP-compliant** client-server application in **C** for file transfer, fully interoperable with **FileZilla**.",
+    "description": "Developed an FTP client and a multi-threaded FTP server in **C**, interoperable with **FileZilla**.",
     "highlights": [
       "Architecture: Multi-threaded server based on **Socket Programming** for concurrent session management.",
       "Data Modes: Native support for both Active (PORT) and Passive (PASV) data transfer modes.",

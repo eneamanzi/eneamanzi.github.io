@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "FTP Client and Server"
-description: "Developed a multi-threaded FTP-compliant client-server application in C for file transfer, fully interoperable with FileZilla."
+description: "Developed an FTP client and a multi-threaded FTP server in C, interoperable with FileZilla."
 img:
 importance: 30
 category: Academic
