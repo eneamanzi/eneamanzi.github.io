@@ -5,7 +5,7 @@ data/78-projects.json from the Curriculum-Vitae repo, already validated there).
 - New project: creates its page.
 - Existing page, matched by `cv_id`: refreshes title, description, importance
   and category, because a page header cannot read the data. The text is never
-  touched, and the summary is read by _includes/cv_project.liquid.
+  touched: the CV parts are read by _includes/cv_project_*.liquid.
 
 Run by the CI of the Curriculum-Vitae repo.
 """
@@ -30,9 +30,11 @@ toc:
   sidebar: left
 ---
 
-## Summary
+{{% include cv_project_course.liquid %}}
 
-{{% include cv_project.liquid %}}
+## Implementation
+
+{{% include cv_project_highlights.liquid %}}
 """
 
 
