@@ -6,7 +6,13 @@
     "endDate": "05/2027",
     "position": "Tutor",
     "summary": "Networks and Cloud, B.Sc. in Cybersecurity and Artificial Intelligence (L-31)",
-    "highlights": ["50 hours of tutoring, coordinated by Claudio Agostino Ardagna and Ernesto Damiani."]
+    "highlights": ["50 hours of tutoring, coordinated by Claudio Agostino Ardagna and Ernesto Damiani."],
+    "links": [
+      {
+        "label": "Course page: Computer Architectures and Networks",
+        "url": "https://www.unimi.it/en/education/degree-programme-courses/2027/computer-architectures-and-networks"
+      }
+    ]
   },
   {
     "name": "University of Milan",
@@ -15,6 +21,12 @@
     "endDate": "03/2027",
     "position": "Tutor",
     "summary": "Programming and Algorithms I, B.Sc. in Cybersecurity and Artificial Intelligence (L-31)",
-    "highlights": ["50 hours of tutoring, coordinated by Marco Anisetti."]
+    "highlights": ["50 hours of tutoring, coordinated by Marco Anisetti."],
+    "links": [
+      {
+        "label": "Course page: Mathematics and Foundations of Programming",
+        "url": "https://www.unimi.it/en/education/degree-programme-courses/2027/mathematics-and-foundations-programming"
+      }
+    ]
   }
 ]
