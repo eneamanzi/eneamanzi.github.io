@@ -11,64 +11,34 @@ toc:
   sidebar: left
 ---
 
-## Summary
+{% include cv_project_course.liquid %}
 
-{% include cv_project.liquid %}
+## Overview
 
-## Architecture Overview
+A system that collects data from a network of IoT sensors, stores it and computes statistics on it. It runs on Kubernetes, and the focus of the project was on non-functional properties: security, fault tolerance and scalability.
 
-The system is organized into three logical namespaces - `kong`, `kafka`, and `metrics` - following a strict **Separation of Concerns** principle. Data flows from edge sensors through an API Gateway, into a persistent streaming layer, and finally into an optimized time-series database.
+## How it works
 
-The event-driven design fully decouples ingestion from processing: if the consumer slows down or goes offline, messages accumulate durably in Kafka and are processed upon recovery - with **zero data loss**.
+1. **Kong**, the API gateway, is the single entry point: it checks the API key of each sensor.
+2. The **Producer** (Python, Flask) adds an ID and a timestamp to each event and publishes it to Kafka.
+3. **Kafka** keeps the events in two topics, one for alerts and one for everything else.
+4. The **Consumer** (Python) reads both topics and saves the events to **MongoDB**.
+5. The **Metrics Service** (Python, Flask) exposes 5 REST endpoints: device boots, average temperature by zone, alerts by severity, activity over the last 7 days and firmware updates.
 
-## Key Components
+## Design choices
 
-### Kong API Gateway - Edge Security
+Alerts have their own topic, so that they can be kept longer than telemetry:
 
-Kong acts as the single entry point for all sensor traffic, implementing the **Gateway Offloading** pattern:
+| Topic              | Partitions | Replicas | Compression | Retention |
+| ------------------ | ---------- | -------- | ----------- | --------- |
+| `sensor-telemetry` | 3          | 2        | LZ4         | 7 days    |
+| `sensor-alerts`    | 2          | 2        | -           | 30 days   |
 
-- **Authentication:** API Key validation at the edge - invalid requests are rejected before reaching any backend service
-- **Rate Limiting:** 5 requests/second per client, returning `429 Too Many Requests` on excess
-- **Load Balancing:** Round-robin distribution across Producer replicas
+- **Storage:** a MongoDB Time Series Collection, where data expires after 30 days.
+- **Security:** API keys at the gateway, TLS and SASL/SCRAM-SHA-512 between the services and Kafka, credentials in Kubernetes Secrets.
+- **Fault tolerance:** events sent while the Consumer is offline stay in Kafka and are processed when it restarts.
+- **Scalability:** the Producer, the Consumer and the Metrics Service each scale from 1 to 4 replicas, based on CPU usage.
 
-The entire configuration is **Infrastructure as Code** via Kubernetes CRDs - no manual UI, fully reproducible.
+## Implementation
 
-### Apache Kafka - Reliable Streaming
-
-Kafka runs in **KRaft mode** (no ZooKeeper), reducing operational complexity and attack surface. Two dedicated topic strategies handle different QoS requirements:
-
-| Topic              | Partitions | Compression | Retention | Guarantee                                 |
-| ------------------ | ---------- | ----------- | --------- | ----------------------------------------- |
-| `sensor-telemetry` | 3          | LZ4         | 7 days    | At-least-once                             |
-| `sensor-alerts`    | 2          | -           | 30 days   | Zero Data Loss (`min.insync.replicas: 2`) |
-
-LZ4 compression reduces JSON network traffic by up to 60% with minimal CPU overhead.
-
-### MongoDB - Time Series Storage
-
-Data is stored using MongoDB's native **Time Series Collections**, which provide:
-
-- Automatic **Zstd compression** (~70% storage reduction on historical data)
-- **Clustered indexes** on `timestamp` for efficient range queries
-- **TTL auto-expiry** at 30 days (`expireAfterSeconds: 2592000`)
-
-MongoDB is deployed as a **StatefulSet** to ensure stable pod identity and persistent volume reattachment across crashes.
-
-### Python Microservices
-
-Three stateless/stateful services handle the full pipeline:
-
-- **Producer** - Flask REST API; enriches each message with a UUID idempotency token and Kafka topic routing
-- **Consumer** - Stateful worker (3 replicas, one per partition); normalizes and persists data to MongoDB
-- **Metrics Service** - Exposes 5 REST analytics endpoints (temperature averages by zone, alert breakdown, 7-day activity trend, firmware status)
-
-## Non-Functional Properties
-
-| Property            | Implementation                                                                          |
-| ------------------- | --------------------------------------------------------------------------------------- |
-| **Security**        | TLS on port 9093, SASL/SCRAM-SHA-512, Kubernetes Secrets (no hardcoded credentials)     |
-| **Fault Tolerance** | Kafka as async buffer; consumer crash → messages preserved → zero data loss on recovery |
-| **Self-Healing**    | Kubernetes restarts crashed pods automatically                                          |
-| **Scalability**     | HPA configured at 50% CPU threshold; scales Producer 1→4 replicas under load            |
-
-[View on GitHub](https://github.com/eneamanzi/k8s-kafka-kong)
+{% include cv_project_highlights.liquid %}

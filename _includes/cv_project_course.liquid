@@ -1,0 +1,3 @@
+{% comment %} Top of a project page: the course, from the CV data. {% endcomment %}
+{% assign project = site.data.cv.projects | where: 'id', page.cv_id | first %}
+_{{ project.course }}_

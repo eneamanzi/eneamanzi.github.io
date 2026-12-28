@@ -12,9 +12,7 @@ toc:
   sidebar: left
 ---
 
-## Summary
-
-{% include cv_project.liquid %}
+{% include cv_project_course.liquid %}
 
 ## Two Roles, Two Experiences
 
@@ -50,3 +48,7 @@ Image uploads are handled by **Multer**, which saves files on the server and sto
 - **Database:** MongoDB
 - **Frontend:** HTML5, CSS3, JavaScript, AJAX, jQuery, Bootstrap
 - **Version control:** Git / GitHub
+
+## Implementation
+
+{% include cv_project_highlights.liquid %}

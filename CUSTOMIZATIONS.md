@@ -233,6 +233,21 @@ Per YouTube e Vimeo, in `path` va l'indirizzo "embed" del video. Grafici, diagra
 
 ---
 
+## Projects
+
+Ogni pagina in `_projects/` ha la stessa cornice, la parte centrale è libera:
+
+1. **In cima**: titolo, descrizione e corso, dal CV (`{% include cv_project_course.liquid %}`).
+2. **Overview**: cos'è il progetto, in poche frasi.
+3. **Al centro**: le sezioni che servono, per esempio "How it works" o "Design choices".
+4. **In fondo, "Implementation"**: i punti del CV (`{% include cv_project_highlights.liquid %}`).
+
+- **Progetto nuovo**: si aggiunge in `data/78-projects.json` del repo `Curriculum-Vitae`. La CI crea la pagina con i punti 1 e 4, il testo si scrive a mano in mezzo.
+- **Nascondere una pagina**: `published: false` nell'intestazione. Il progetto resta nel CV. Oggi sono nascoste `ftp-client-server.md` ed `exhibition-web-app.md`.
+- **Numeri scritti a mano**: in `apiguard-assurance.md` il numero di test (31, di cui 28 nativi) va aggiornato insieme al CV.
+
+---
+
 ## Teaching
 
 - **Cosa** (2026-12-28): `/teaching/` è attiva e mostra i corsi di `data/67-teaching.json` del repo `Curriculum-Vitae`. Per aggiungerne uno si scrive lì. Il testo di "Tutoring Activities" invece è scritto nella pagina. Tutti i corsi finiscono in quella sezione: se un giorno ce n'è uno con un altro ruolo, va aggiunta una sezione a parte.

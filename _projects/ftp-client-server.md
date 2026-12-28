@@ -7,13 +7,12 @@ importance: 30
 category: Academic
 permalink: /projects/ftp-client-server/
 cv_id: ftp-client-server
+published: false
 toc:
   sidebar: left
 ---
 
-## Summary
-
-{% include cv_project.liquid %}
+{% include cv_project_course.liquid %}
 
 ## Server
 
@@ -92,8 +91,6 @@ The client covers the core operations of an FTP session, from authentication to 
 
 **Active and passive modes** - both transfer modes are natively supported: in active mode (PORT) the client opens the data port; in passive mode (PASV) the server does, making the client compatible with different network configurations.
 
-**Multi-threaded execution** - the architecture supports concurrent session management, allowing reliable file transfer without blocking the control connection.
-
 ## Tech Stack
 
 - **Language:** C
@@ -101,7 +98,6 @@ The client covers the core operations of an FTP session, from authentication to 
 - **Build:** GCC + Makefile
 - **Protocol:** FTP - RFC 959
 
-## Repositories
+## Implementation
 
-- [FTP Server on GitHub](https://github.com/eneamanzi/FTP-Filezilla)
-- [FTP Client on GitHub](https://github.com/eneamanzi/FTP-Filezilla-Client)
+{% include cv_project_highlights.liquid %}
