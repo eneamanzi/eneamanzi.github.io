@@ -1,0 +1,11 @@
+{% comment %} Turns the names listed in _data/coauthors.yml into links. Use: include people_links.liquid text=... {% endcomment %}
+{%- assign linked = include.text -%}
+{%- for entry in site.data.coauthors -%}
+  {%- for person in entry[1] -%}
+    {%- if person.name -%}
+      {%- capture link -%}<a href="{{ person.url }}">{{ person.name }}</a>{%- endcapture -%}
+      {%- assign linked = linked | replace: person.name, link -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{{- linked -}}

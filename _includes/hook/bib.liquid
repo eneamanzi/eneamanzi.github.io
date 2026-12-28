@@ -1,0 +1,8 @@
+{% comment %} Read by the theme for each paper: the talk goes on its own line, so the year is not repeated next to its dates. {% endcomment %}
+{% if entry.additional_info %}
+  {% capture entry_talk %}{{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endcapture %}
+  {% capture entry_venue %}{% if proceedings contains entry.type %}<em>In {{ entry.booktitle }}</em>,{{ entrymonth }}{{ entryyear }}<br>{% elsif entry.type == 'article' %}<em>{{ entry.journal }}</em>,{{ entrymonth }}{{ entryyear }}<br>{% endif %}{% endcapture %}
+  {% capture entrytype %}{{ entry_venue }}{{ entry_talk }}{% endcapture %}
+  {% assign entrymonth = '' %}
+  {% assign entryyear = '' %}
+{% endif %}

@@ -67,7 +67,7 @@ Aggiornamento: `nav: false` da solo NON basta — la pagina restava comunque gen
 
 ---
 
-## People
+## Pagina People (disattivata)
 
 - **Cosa**: pagina `/people/` (layout "profiles", pensata per mostrare i membri di un laboratorio/gruppo di ricerca, non per un portfolio individuale) esclusa completamente dalla build (404 reale) e tolta dalla navbar.
   - File: `_pages/profiles.md` → `nav: true` → `nav: false`
@@ -90,6 +90,14 @@ Aggiornamento: `nav: false` da solo NON basta — la pagina restava comunque gen
 ---
 
 ## Publications
+
+**Aggiungere slide e paper a una pubblicazione**: si scrive un campo nel suo file `data/bibtex/<id>.bib` del repo `Curriculum-Vitae`, e compare il pulsante.
+
+- `slides = {presentations/nome.pdf}`: il PDF va in `assets/pdf/presentations/` di questo repo.
+- `doi = {10.xxxx/...}`: porta al paper dal sito dell'editore. Basta questo, non serve scaricare il paper.
+- `pdf = {nome.pdf}` o `pdf = {https://...}`: solo se l'editore permette di pubblicarlo.
+
+`_includes/hook/bib.liquid` mette la presentazione su una riga sua, così l'anno non è ripetuto dopo le date.
 
 **Stato: riattivata (2026-07-22)** — c'è una prima pubblicazione vera, generata automaticamente dalla single source of truth del repo `Curriculum-Vitae` (vedi sotto). Caso diverso dagli altri file di questa pagina: qui i dati non si editano a mano nel sito.
 
@@ -161,7 +169,7 @@ Introdotto un sistema generale per gestire i contenuti di esempio che vengono co
 
 - **Cosa**: i 3 annunci placeholder del template spostati e disattivati.
   - File: `_news/announcement_1.md`, `_news/announcement_2.md`, `_news/announcement_3.md` → spostati in `_news/examples/`, con `published: false`.
-  - Effetto: la sezione "news" in home (`announcements.enabled: true` in `_pages/about.md`, non toccato) ora mostra "No news so far..." invece dei 3 annunci di esempio — verificato che il tema gestisce il caso vuoto senza errori (non è lo stesso bug della bibliografia: qui c'è un `{% if site.news != blank %}` esplicito nel layout).
+  - Effetto: la sezione "news" in home (`announcements.enabled: true` in `_pages/about.md`) mostrava, finché non è stata spenta (vedi "News"), "No news so far..." invece dei 3 annunci di esempio — verificato che il tema gestisce il caso vuoto senza errori (non è lo stesso bug della bibliografia: qui c'è un `{% if site.news != blank %}` esplicito nel layout).
   - Per riattivare: togli `published: false` dal singolo annuncio che vuoi mostrare, oppure scrivi un annuncio vero in `_news/` (fuori da `examples/`).
 
 - **Cosa**: il libro placeholder del template spostato e disattivato.
@@ -177,18 +185,90 @@ Introdotto un sistema generale per gestire i contenuti di esempio che vengono co
   - `/career/`, `/cv/`, home → 200 ✅, nessuna regressione
   - Nessun errore/warning nei log del container dopo il rebuild.
 
-- **Convenzione per il futuro**: qualsiasi nuovo esempio del template che arriva con un aggiornamento (o che troviamo esplorando altre collection) va gestito allo stesso modo — sottocartella `examples/` dentro la sua collection + `published: false`. Non cancellare mai i file placeholder, solo disattivarli così.
+- **Convenzione per il futuro**: qualsiasi nuovo esempio del template che arriva con un aggiornamento (o che troviamo esplorando altre collection) va gestito allo stesso modo — sottocartella `examples/` dentro la sua collection + `published: false`. I file di testo degli esempi non si cancellano, si disattivano così; i loro file multimediali (immagini, video, ...) sono stati tolti, vedi "Aggiungere video, immagini, codice".
+
+---
+
+## Aggiungere video, immagini, codice
+
+Il 2026-12-28 sono stati cancellati i file demo del tema in `assets/` (circa 49 MB, erano pubblicati sul sito) e la pagina `/plugins/`, catalogo dei plugin di al-folio. Le funzionalità sono nei gem del tema e restano tutte. Per usarne una: metti il file nella cartella indicata (creala se manca) e scrivi il codice nella pagina.
+
+| Cosa     | Dove va il file | Cosa scrivere nella pagina                                                    | Esempio completo in `_posts.disabled/` |
+| -------- | --------------- | ----------------------------------------------------------------------------- | -------------------------------------- |
+| Immagine | `assets/img/`   | `{% include figure.liquid path="assets/img/foto.jpg" class="img-fluid" %}`    | `2015-05-15-images.md`                 |
+| Video    | `assets/video/` | `{% include video.liquid path="assets/video/demo.mp4" controls=true %}`       | `2023-04-24-videos.md`                 |
+| Audio    | `assets/audio/` | `{% include audio.liquid path="assets/audio/demo.mp3" controls=true %}`       | `2023-04-25-audios.md`                 |
+| PDF      | `assets/pdf/`   | `[Slides](/assets/pdf/slides.pdf)`                                            | -                                      |
+| Codice   | -               | un blocco tra tre backtick, con il linguaggio (es. `python`) dopo i primi tre | `2015-07-15-code.md`                   |
+
+Per YouTube e Vimeo, in `path` va l'indirizzo "embed" del video. Grafici, diagrammi, tabelle, notebook Jupyter, gallerie e schede hanno ciascuno il proprio file di esempio nella stessa cartella: basta copiarne il codice. Alcuni di quegli esempi citano i file cancellati, che si recuperano uno alla volta, es. `git checkout 75de708 -- assets/img/7.jpg` (non tutta `assets/`: tornerebbe anche il vecchio PDF del CV).
+
+---
+
+## News
+
+- **Cosa** (2026-12-28): sezione "news" della home e pagina `/news/` spente, perché non c'era ancora nessuna news vera e si leggeva "No news so far...".
+- **Per riattivare**:
+  1. in `_pages/about.md`, sotto `announcements:`, metti `enabled: true`;
+  2. in `_config.yml`, togli `- _pages/news.md` da `exclude:` (il titolo "news" della home porta a quella pagina);
+  3. scrivi almeno una news.
+- **Scrivere una news**: un file in `_news/`, es. `_news/2026-11-itadata.md`:
+
+  ```markdown
+  ---
+  layout: post
+  date: 2026-11-10
+  inline: true
+  related_posts: false
+  ---
+
+  Una frase, in inglese. Può contenere [link](https://example.com).
+  ```
+
+  - `inline: true` mostra la frase nell'elenco. Con `inline: false` serve anche `title:`: l'elenco mostra il titolo, che apre una pagina con il testo.
+  - La home mostra le più recenti (`limit: 5` in `_pages/about.md`), `/news/` le mostra tutte. La data è sempre completa di giorno.
+  - Per nasconderne una: `published: false`. Altri esempi in `_news/examples/`.
+
+- **Idee per le prime**: paper accettato a ITADATA 2026, laurea magistrale, inizio del dottorato, presentazione a ITADATA, corso Huawei a Shenzhen.
 
 ---
 
 ## Teaching
 
-Caso simile a Publications (nessun contenuto oggi, ma potenzialmente utile in futuro — in questo caso per l'eventuale attività didattica durante il PhD), ma qui la funzionalità **non ha lo stesso rischio di crash**: la pagina non dipende da `papers.bib`/jekyll-scholar, quindi si può applicare fin da subito l'esclusione reale invece di limitarsi al solo `nav: false`.
+- **Cosa** (2026-12-28): `/teaching/` è attiva e mostra i corsi di `data/67-teaching.json` del repo `Curriculum-Vitae`. Per aggiungerne uno si scrive lì. Il testo di "Tutoring Activities" invece è scritto nella pagina. Tutti i corsi finiscono in quella sezione: se un giorno ce n'è uno con un altro ruolo, va aggiunta una sezione a parte.
+- **Tolto dalla pagina**: il calendario Google e l'elenco corsi del tema, che erano di esempio.
+- **Se un giorno servono pagine per i singoli corsi**, con programma e materiali: in `_config.yml` togli `_teachings/` da `exclude:`, scrivi un file per corso in `_teachings/` partendo dai due di esempio (che vanno cancellati, o tornano online) e aggiungi `{% include courses.liquid %}` in `_pages/teaching.md`. Per il calendario: `calendar: true` nell'intestazione della pagina e `{% include calendar.liquid calendar_id='...' timezone='Europe/Rome' %}`.
 
-- **Cosa**: pagina `/teaching/` (corsi insegnati, con calendario Google embeddato e lista corsi da `courses.liquid`) esclusa completamente dalla build (404 reale) e tolta dalla navbar.
-  - File: `_pages/teaching.md` → `nav: true` → `nav: false`
-  - File: `_config.yml`, sezione `exclude:` → aggiunta la riga `- _pages/teaching.md`
-  - Escluso anche `_teachings/`: i due corsi di esempio del tema restavano online a indirizzi propri e nella ricerca interna.
-  - Per riattivare: rimuovi le due righe da `exclude:` in `_config.yml`, cancella i corsi di esempio e rimetti `nav: true` in `_pages/teaching.md`.
-- **Motivo**: nessun corso insegnato ad oggi; la pagina userebbe comunque un `calendar_id='test@gmail.com'` placeholder del template, da sostituire con un calendario reale quando servirà.
-- **Non toccato**: il resto del front matter (`calendar: true`, l'include `{% include calendar.liquid calendar_id='test@gmail.com' timezone='Asia/Shanghai' %}`, `{% include courses.liquid %}`) resta invariato, pronto da aggiornare con i dati reali (calendar_id, timezone, ed eventuali file in una futura collection `_teachings/`, che al momento non esiste nel repo) quando la funzionalità servirà davvero.
+---
+
+## People
+
+`_data/coauthors.yml` è l'elenco delle persone con cui lavoro. Il nome del file lo impone il tema. Chi è nell'elenco diventa un link, chi non c'è resta testo normale.
+
+```yaml
+"ardagna": # cognome, minuscolo e senza accenti
+  - firstname: ["Claudio Agostino", "Claudio A.", "C. A."]
+    name: Claudio Agostino Ardagna
+    url: https://ardagna.di.unimi.it/
+```
+
+- `firstname`: tutti i modi in cui il **solo nome** può comparire nei file `.bib`. Lo usa il tema in Publications.
+- `name`: **nome e cognome** scritti come nei dati del CV. Lo usano Academic Career, Teaching e Theses, tramite `_includes/people_links.liquid`.
+- `url`: la pagina della persona.
+
+---
+
+## Theses
+
+- **Cosa** (2026-12-28): la pagina `/theses/` è pronta ma nascosta, perché non ci sono ancora tesi seguite. Mostra quelle di `data/68-supervision.json` del repo `Curriculum-Vitae`.
+- **Per attivarla**: togli la riga `published: false` da `_pages/theses.md`.
+- **Aggiungere una tesi**: nel file del CV, una voce così (chiedi prima allo studente, il nome diventa pubblico):
+
+  ```json
+  { "text": "**Title of the thesis**", "group": "Bachelor's Theses", "date": "07/2027", "details": "Name Surname. With Prof. Name Surname" }
+  ```
+
+  - `group` è il titolo della sezione: le tesi dello stesso gruppo vanno una di seguito all'altra.
+  - Senza `date` compare "In progress".
+
+- **Quando sono tante**, un indice a lato: aggiungi `toc:` e sotto `  sidebar: left` nell'intestazione della pagina.

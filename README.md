@@ -8,25 +8,28 @@ Questo file è la documentazione **personale** del repo: cosa c'è di reale, cos
 
 Il CV, i progetti e le pubblicazioni **non si editano in questo repo**. Vivono nel repo separato `Curriculum-Vitae` (privato), sotto `data/*.json`, e da lì una CI li genera e li pusha qui automaticamente:
 
-| File in questo repo                       | Generato da                                                | Editabile qui?                                                                                |
-| ----------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `assets/pdf/cv_all_moderncv.pdf`          | `Curriculum-Vitae` → `build-and-publish.yml`               | ❌ mai                                                                                        |
-| `_data/socials.yml`                       | `Curriculum-Vitae` → `build_website.py`                    | ❌ mai                                                                                        |
-| `_bibliography/papers.bib`                | `Curriculum-Vitae` → `build_website.py`                    | ❌ mai                                                                                        |
-| `_projects/<id>.md`                       | `scaffold_project_pages.py`, eseguito dalla CI del repo CV | ✅ il testo sotto il riassunto; titolo, descrizione, `importance` e `category` seguono i dati |
-| `_data/coauthors.yml`, `_data/venues.yml` | —                                                          | ✅ sempre, a mano — sono preferenze di rendering (link/colori), non fatti del CV              |
-| `_data/cv/*.json`                         | `Curriculum-Vitae` → `build_website.py` (copie di `data/`) | ❌ mai; nelle pagine si usano con `{{ site.data.cv.personal.summary }}`                       |
-| `assets/img/cv_pic_resized.png`           | `Curriculum-Vitae` → `data/img/`                           | ❌ mai                                                                                        |
-| `_pages/about.md`                         | testo da `_data/cv/personal.json`                          | ✅ solo impaginazione; il testo si cambia in `data/10-personal.json`                          |
-| `_config.yml`, immagini, resto del sito   | —                                                          | ✅ sempre, a mano                                                                             |
+| File in questo repo                       | Generato da                                                                     | Editabile qui?                                                                                                                                   |
+| ----------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `assets/pdf/cv_all_moderncv.pdf`          | `Curriculum-Vitae` → `build-and-publish.yml`                                    | ❌ mai                                                                                                                                           |
+| `_data/socials.yml`                       | `Curriculum-Vitae` → `build_website.py`                                         | ❌ mai                                                                                                                                           |
+| `_bibliography/papers.bib`                | `Curriculum-Vitae` → `build_website.py`                                         | ❌ mai                                                                                                                                           |
+| `_projects/<id>.md`                       | `scaffold_project_pages.py`, eseguito dalla CI del repo CV                      | ✅ il testo sotto il riassunto; titolo, descrizione, `importance` e `category` seguono i dati                                                    |
+| `_data/coauthors.yml`, `_data/venues.yml` | —                                                                               | ✅ sempre, a mano — sono preferenze di rendering (link/colori), non fatti del CV                                                                 |
+| `_data/cv/*.json`                         | `Curriculum-Vitae` → `build_website.py` (copie di `data/`)                      | ❌ mai; nelle pagine si usano con `{{ site.data.cv.personal.summary }}`                                                                          |
+| `assets/img/cv_pic_resized.png`           | `Curriculum-Vitae` → `data/img/`                                                | ❌ mai                                                                                                                                           |
+| `_pages/about.md`                         | testo da `personal.json` e `interests.json` in `_data/cv/`                      | ✅ solo impaginazione; il testo si cambia in `data/10-personal.json` e `data/25-interests.json`; lab, dipartimento e università sono scritti qui |
+| `_pages/career.md`                        | lauree e ricerca da `education.json` e `research.json` in `_data/cv/`           | ✅ impaginazione, ed esami in `_data/uni-career.yml`                                                                                             |
+| `_pages/teaching.md`                      | corsi da `teaching.json` in `_data/cv/`, descrizione del tutoraggio scritta qui | ✅ solo impaginazione                                                                                                                            |
+| `_pages/theses.md`                        | tesi da `supervision.json` in `_data/cv/` (pagina nascosta)                     | ✅ solo impaginazione                                                                                                                            |
+| `_config.yml`, immagini, resto del sito   | —                                                                               | ✅ sempre, a mano                                                                                                                                |
 
 Per aggiungere/modificare un lavoro, un progetto, una pubblicazione, una lingua, una competenza: si fa **nel repo `Curriculum-Vitae`**, non qui. Vedi il suo README per la lista completa di "dove cambiare cosa".
 
 ## Cosa è reale e cosa è demo del tema
 
-Pagine attive: `/projects/`, `/publications/`, `/career/`, home (`/`).
+Pagine attive: `/projects/`, `/publications/`, `/teaching/`, `/career/`, home (`/`).
 Il CV è solo il PDF: la voce "CV" del menu passa da `/cv/` (`_pages/cv.html`), che porta subito a `assets/pdf/cv_all_moderncv.pdf`. È il CV pubblico, senza numero di telefono.
-Pagine disattivate (404 reale, tolte dalla navbar): blog, people, repositories, dropdown/submenus, books, teaching — tutte contenuto demo del tema, mai usate. Il perché di ognuna, con le istruzioni esatte per riattivarla in futuro, è in [`CUSTOMIZATIONS.md`](CUSTOMIZATIONS.md) — non ripetuto qui.
+Pagine disattivate (404 reale, tolte dalla navbar): blog, people, repositories, dropdown/submenus, books, news, theses — tutte contenuto demo del tema, mai usate. Il perché di ognuna, con le istruzioni esatte per riattivarla in futuro, è in [`CUSTOMIZATIONS.md`](CUSTOMIZATIONS.md) — non ripetuto qui.
 
 ## Override locali del tema
 

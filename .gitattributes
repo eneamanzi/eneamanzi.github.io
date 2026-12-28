@@ -1,2 +1,2 @@
-# Force LF line endings, needed for Docker to work on Windows
-*.sh text eol=lf
+# Same line endings (LF) on Windows and Linux, also needed by Docker
+* text=auto eol=lf

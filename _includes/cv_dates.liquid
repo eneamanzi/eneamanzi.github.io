@@ -1,0 +1,9 @@
+{% comment %} "Sep 2024 - Jul 2026" from the MM/YYYY dates of a CV entry. Use: include cv_dates.liquid entry=... {% endcomment %}
+{%- assign s = include.entry.startDate | split: '/' -%}
+{{- s[1] | append: '-' | append: s[0] | append: '-01' | date: '%b %Y' }} -
+{% if include.entry.endDate -%}
+  {%- assign e = include.entry.endDate | split: '/' -%}
+  {{- e[1] | append: '-' | append: e[0] | append: '-01' | date: '%b %Y' -}}
+{%- else -%}
+  present
+{%- endif -%}

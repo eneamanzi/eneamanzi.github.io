@@ -1,7 +1,7 @@
-- university: Master's Degree in Cyber Security
+# Exams of each degree, shown in the Academic Career page.
+- degree: Master's Degree
   average: "29.23 / 30"
   cfu: "120 / 120"
-  status: "Graduated"
   exams:
     - name: Accertamento Lingua Inglese - Livello B2 (English Language Assessment)
       grade: Pass
@@ -64,10 +64,9 @@
       cfu: 39
       date: 14-07-2026
 
-- university: Bachelor's Degree in System and Network Security
+- degree: Bachelor's Degree
   average: "28.92 / 30"
   cfu: "180 / 180"
-  status: "Graduated"
   exams:
     - name: Accertamento Lingua Inglese - Livello B1 (English Language Assessment)
       grade: Pass

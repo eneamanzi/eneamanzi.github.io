@@ -2,7 +2,7 @@
 layout: page
 title: Academic Career
 permalink: /career/
-description: "Full academic record from the University of Milan: courses, grades, and credits (CFU) for the Bachelor's and Master's degrees in Cyber Security."
+description: "My education and research experience. Open a degree to see its exams."
 nav: true
 nav_order: 6
 pretty_table: true
@@ -21,47 +21,75 @@ _styles: >
   }
 ---
 
-{% for degree in site.data["uni-career"] %}
+{% include cv_entries_style.liquid %}
 
-## {{ degree.university }}
+<!-- Degrees and research come from data/ in the Curriculum-Vitae repo: edit them there. Exams are in _data/uni-career.yml. -->
 
-<div class="row mb-4">
-  <div class="col-sm-4">
-    <strong>Weighted Average:</strong> &nbsp;
-    <span class="badge" style="background-color: var(--global-theme-color); color: #fff; font-size: 1rem;">{{ degree.average }}</span>
+## Education
+
+{% for edu in site.data.cv.education %}
+{% assign record = site.data["uni-career"] | where: "degree", edu.studyType | first %}
+
+<div class="cv-entry">
+  <div class="cv-head">
+    <h3>{{ edu.studyType }} in {{ edu.area }}</h3>
+    <span class="cv-muted">{% include cv_dates.liquid entry=edu %}</span>
   </div>
-  <div class="col-sm-4">
-    <strong>Credits (CFU):</strong> &nbsp;
-    <span class="badge" style="background-color: var(--global-theme-color); color: #fff; font-size: 1rem;">{{ degree.cfu }}</span>
-  </div>
-  <div class="col-sm-4">
-    <strong>Status:</strong> &nbsp;
-    <span class="badge" style="background-color: var(--global-theme-color); color: #fff; font-size: 1rem;">{{ degree.status }}</span>
-  </div>
+  <p class="cv-muted">{{ edu.institution }}</p>
+  {% if edu.details %}<p>{{ edu.details | markdownify | remove: "<p>" | remove: "</p>" }}</p>{% endif %}
+  {% if edu.score %}<p>{{ edu.score }}</p>{% endif %}
+  {% if edu.thesis %}
+  <p><strong>{% if edu.endDate %}Thesis{% else %}Research topic{% endif %}:</strong> <em>{{ edu.thesis.title }}</em></p>
+  <p><strong>Supervisors:</strong> {% include people_links.liquid text=edu.thesis.supervisors %}</p>
+  {% endif %}
+  {% if record %}
+  <details>
+    <summary>Show exams (weighted average {{ record.average }}, {{ record.cfu }} CFU)</summary>
+    <div class="table-responsive">
+      <table data-toggle="table">
+        <thead>
+          <tr>
+            <th data-field="course" data-sortable="true" style="width: 55%;">Course</th>
+            <th data-field="grade" data-sortable="true" data-align="center" data-halign="center" style="width: 15%;">Grade</th>
+            <th data-field="cfu" data-sortable="true" data-align="center" data-halign="center" style="width: 10%;">CFU</th>
+            <th data-field="date" data-sortable="true" data-align="center" data-halign="center" style="width: 20%;">Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for exam in record.exams %}
+          {% assign d = exam.date | split: "-" %}
+          <tr>
+            <td>{{ exam.name }}</td>
+            <td>{{ exam.grade }}</td>
+            <td>{{ exam.cfu }}</td>
+            <td>{{ d[2] }}-{{ d[1] }}-{{ d[0] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  {% endif %}
 </div>
+{% endfor %}
 
-<div class="table-responsive">
-<table data-toggle="table">
-  <thead>
-    <tr>
-      <th data-field="course" data-sortable="true" style="width: 55%;">Course</th>
-      <th data-field="grade" data-sortable="true" data-align="center" data-halign="center" style="width: 15%;">Grade</th>
-      <th data-field="cfu" data-sortable="true" data-align="center" data-halign="center" style="width: 10%;">CFU</th>
-      <th data-field="date" data-sortable="true" data-align="center" data-halign="center" style="width: 20%;">Date</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for exam in degree.exams %}
-    {% assign d = exam.date | split: "-" %}
-    <tr>
-      <td>{{ exam.name }}</td>
-      <td>{{ exam.grade }}</td>
-      <td>{{ exam.cfu }}</td>
-      <td>{{ d[2] }}-{{ d[1] }}-{{ d[0] }}</td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+## Research Experience
+
+{% for job in site.data.cv.research %}
+
+<div class="cv-entry">
+  <div class="cv-head">
+    <h3>{{ job.position }}</h3>
+    <span class="cv-muted">{% include cv_dates.liquid entry=job %}</span>
+  </div>
+  <p class="cv-muted">{{ job.name }}</p>
+  <details>
+    <summary>Show details</summary>
+    <ul>
+      {% for highlight in job.highlights %}
+      <li>{{ highlight | markdownify | remove: "<p>" | remove: "</p>" }}</li>
+      {% endfor %}
+    </ul>
+  </details>
 </div>
-
 {% endfor %}

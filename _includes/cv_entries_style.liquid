@@ -1,0 +1,39 @@
+{% comment %} Look of the CV entries, shared by the Academic Career and Teaching pages. {% endcomment %}
+<style>
+  article h2 {
+    border-bottom: 1px solid var(--global-divider-color);
+    color: var(--global-theme-color);
+    margin: 2.5rem 0 1.5rem;
+    padding-bottom: 0.4rem;
+  }
+  .cv-entry {
+    border-left: 3px solid var(--global-divider-color);
+    margin-bottom: 2rem;
+    padding-left: 1.2rem;
+  }
+  .cv-head {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    justify-content: space-between;
+  }
+  .cv-entry h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin: 0;
+  }
+  .cv-entry p {
+    margin-bottom: 0.3rem;
+  }
+  .cv-muted {
+    color: var(--global-text-color-light);
+  }
+  .cv-entry summary {
+    color: var(--global-theme-color);
+    cursor: pointer;
+  }
+  .cv-entry details ul {
+    margin-top: 0.5rem;
+  }
+</style>
